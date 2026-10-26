@@ -51,7 +51,7 @@ if (tool === "Bash") {
       .replace(new RegExp(String.raw`\bnotepad\s+"\$\(cygpath\s+-w\s+${P}\)"`, "g"), "");
     const curlZeigt = /\bcurl\b/.test(cmd) && (!/\s-o\s+\/dev\/null\b/.test(cmd) || /\s(-[a-zA-Z]*[viD][a-zA-Z]*|--verbose|--include|--trace\S*|--dump-header)(?=\s|$)/.test(cmd));
     if (/openai-key/.test(rest) || ausgabe.test(cmd) || curlZeigt) {
-      emit("deny", "Der OpenAI-Schlüssel darf nicht angezeigt oder kopiert werden. Nur so verwenden: OPENAI_API_KEY=\"$(< ~/.config/webwerkstatt/openai-key)\" <befehl> – ohne echo, cat & Co. im selben Befehl.");
+      emit("deny", "Der OpenAI-Schlüssel darf nicht angezeigt oder kopiert werden. Nur so verwenden: OPENAI_API_KEY=\"$(< ~/.config/webwerkstatt/openai-key)\" <befehl> – ohne echo, cat & Co. im selben Befehl. Ob ein Schlüssel da ist, zeigt nur `wc -c < ~/.config/webwerkstatt/openai-key` als eigener Befehl, ohne Zusätze wie || echo (Zahl über 100 = ja, Fehlermeldung oder kleiner = nein).");
     }
   }
   if (/OPENAI_API_KEY/.test(cmd) && ausgabe.test(cmd)) {
