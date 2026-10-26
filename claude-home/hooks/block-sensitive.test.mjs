@@ -65,6 +65,11 @@ test("OPENAI_API_KEY zusammen mit Ausgabe wird gesperrt", () => {
     assert.equal(bash(cmd), "deny", cmd);
 });
 
+test("openai-key: Sperrmeldung nennt die erlaubte Prüfung", () => {
+  const out = execFileSync(process.execPath, [hook], { input: JSON.stringify({ tool_name: "Bash", tool_input: { command: `wc -c < ${KEY} || echo "kein Schlüssel"` } }) }).toString();
+  assert.match(JSON.parse(out).hookSpecificOutput.permissionDecisionReason, /wc -c < ~\/\.config\/webwerkstatt\/openai-key/);
+});
+
 test("openai-key: Read, Edit und Write gesperrt", () => {
   for (const tool of ["Read", "Edit", "Write"])
     assert.equal(entscheid(tool, { file_path: "/c/Users/simon/.config/webwerkstatt/openai-key" }), "deny", tool);
